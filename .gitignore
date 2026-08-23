@@ -1,0 +1,11 @@
+# Ignorar entorno virtual
+venv/
+__pycache__/
+
+# Ignorar base de datos local (Excel)
+*.xlsx
+*.xls
+# !datos_servicios.xlsx
+
+# Ignorar secretos de Streamlit
+.streamlit/secrets.toml
