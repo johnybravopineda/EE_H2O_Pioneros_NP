@@ -141,7 +141,8 @@ def cargar_y_procesar_datos(ruta):
         df_datos = pd.read_excel(ruta, sheet_name="datos")
         df_nombres = pd.read_excel(ruta, sheet_name="nombres")
         df_completo = pd.merge(df_datos, df_nombres, on=["lote", "proyecto"], how="left")
-        df_completo['fecha'] = pd.to_datetime(df_completo['fecha']).dt.date
+        # Convertimos ignorando las zonas horarias conflictivas
+        df_completo['fecha'] = pd.to_datetime(df_completo['fecha'], utc=True, errors='coerce').dt.date
         df_completo['cobro'] = df_completo['cobro'].fillna(0)
         df_completo['pago'] = df_completo['pago'].fillna(0)
         df_completo['lectura'] = df_completo['lectura'].fillna(0)
